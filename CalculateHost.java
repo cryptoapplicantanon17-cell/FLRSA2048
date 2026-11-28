@@ -10,7 +10,7 @@ import apdu4j.core.CommandAPDU;
 import apdu4j.core.ResponseAPDU;
 import apdu4j.core.BIBO;
 
-// Imports GlobalPlatform
+// GlobalPlatform imports
 import pro.javacard.gp.GPCardKeys;
 import pro.javacard.capfile.AID;
 import pro.javacard.gp.GPKeyInfo;
@@ -26,7 +26,7 @@ import java.security.GeneralSecurityException;
 
 
 import java.util.EnumSet;
-import java.util.Arrays; // Ajouté pour Arrays.copyOfRange
+import java.util.Arrays; // Added for Arrays.copyOfRange
 
 import static apdu4j.core.HexUtils.hex2bin;
 import static pro.javacard.gp.GPCardKeys.KeyPurpose;
@@ -34,7 +34,7 @@ import static pro.javacard.gp.GPCardKeys.KeyPurpose;
 import java.awt.Toolkit;
 
 public class CalculateHost {
-    // Constantes GlobalPlatform
+    // GlobalPlatform constants
     private static final int KEY_VERSION = 0;
     private static final byte[] KEY_ENC_BYTES = hexStringToByteArray("404142434445464748494A4B4C4D4E4F");
     private static final byte[] KEY_MAC_BYTES = hexStringToByteArray("404142434445464748494A4B4C4D4E4F");
@@ -44,7 +44,7 @@ public class CalculateHost {
 
     public static final AID APPLET_AID = new AID(hex2bin("4A434D6174684C69625554"));
 
-    // Commandes Applet
+    // Applet commands
     final static byte CLA_CALC = (byte) 0x80;
     final static byte INS_DO_CALC = (byte) 0x03;
     final static byte INS_GET_RESULT = (byte) 0x04;
@@ -53,15 +53,15 @@ public class CalculateHost {
     final static byte INS_ACCU_X_BLOCK1 = (byte) 0x07;
  
 
-    // --- TAILLE DE CLÉ (2048 BITS) ---
+    // --- KEY SIZE (2048 BITS) ---
     private final static short KEY_SIZE_BYTES = 256; 
     
     // --- FRAGMENTATION ---
-    private static final int MAX_FRAGMENT_SIZE = 128; // 2 blocs de 128 bytes pour 256 bytes
+    private static final int MAX_FRAGMENT_SIZE = 128; // 2 blocks of 128 bytes for 256 bytes
 
     
-    // --- Constantes extraites de InitHost.java (256 bytes / 512 hex chars) ---
-    // --- Constantes extraites de InitHost.java (256 bytes / 512 hex chars) ---
+    // --- Constants extracted from InitHost.java (256 bytes / 512 hex chars) ---
+    // --- Constants extracted from InitHost.java (256 bytes / 512 hex chars) ---
  
     
 
@@ -152,78 +152,78 @@ public class CalculateHost {
 };
 
 public static final byte[] E_BYTES = {
-    // Ligne 1 (00-15)
+    // Line 1 (00-15)
     (byte) 0x43, (byte) 0x77, (byte) 0x7b, (byte) 0x61, (byte) 0x0f, (byte) 0x3d, (byte) 0x6e, (byte) 0x15, 
     (byte) 0x48, (byte) 0x11, (byte) 0xd2, (byte) 0x62, (byte) 0xfb, (byte) 0xc3, (byte) 0x2b, (byte) 0x47, 
     
-    // Ligne 2 (16-31)
+    // Line 2 (16-31)
     (byte) 0x31, (byte) 0x1e, (byte) 0x97, (byte) 0xb9, (byte) 0x97, (byte) 0xd3, (byte) 0x16, (byte) 0xb7, 
     (byte) 0xd4, (byte) 0x34, (byte) 0x60, (byte) 0xc7, (byte) 0x77, (byte) 0x70, (byte) 0xe6, (byte) 0x86, 
     
-    // Ligne 3 (32-47)
+    // Line 3 (32-47)
     (byte) 0xe8, (byte) 0x56, (byte) 0xe2, (byte) 0x56, (byte) 0x65, (byte) 0xfd, (byte) 0xd0, (byte) 0xb2, 
     (byte) 0x6c, (byte) 0x5f, (byte) 0x75, (byte) 0xca, (byte) 0xee, (byte) 0xc8, (byte) 0xa1, (byte) 0x1f, 
     
-    // Ligne 4 (48-63)
+    // Line 4 (48-63)
     (byte) 0xf0, (byte) 0xe6, (byte) 0x7e, (byte) 0x6f, (byte) 0x29, (byte) 0x01, (byte) 0x92, (byte) 0x9e, 
     (byte) 0x03, (byte) 0x51, (byte) 0x4f, (byte) 0xb1, (byte) 0x43, (byte) 0x09, (byte) 0x95, (byte) 0x47, 
     
-    // Ligne 5 (64-79)
+    // Line 5 (64-79)
     (byte) 0x41, (byte) 0x79, (byte) 0x50, (byte) 0x1d, (byte) 0x5b, (byte) 0x47, (byte) 0xc9, (byte) 0x48, 
     (byte) 0x9e, (byte) 0xfa, (byte) 0xcc, (byte) 0x15, (byte) 0xab, (byte) 0x68, (byte) 0x34, (byte) 0x83, 
     
-    // Ligne 6 (80-95)
+    // Line 6 (80-95)
     (byte) 0xff, (byte) 0xea, (byte) 0xba, (byte) 0x54, (byte) 0x1e, (byte) 0x8c, (byte) 0x37, (byte) 0x66, 
     (byte) 0x85, (byte) 0x2d, (byte) 0x60, (byte) 0x8a, (byte) 0x0e, (byte) 0x34, (byte) 0x94, (byte) 0x14, 
     
-    // Ligne 7 (96-111)
+    // Line 7 (96-111)
     (byte) 0x25, (byte) 0x7c, (byte) 0xa3, (byte) 0xbf, (byte) 0xaf, (byte) 0x58, (byte) 0x97, (byte) 0xec, 
     (byte) 0xce, (byte) 0x83, (byte) 0x9c, (byte) 0x49, (byte) 0x6a, (byte) 0x33, (byte) 0x19, (byte) 0x90, 
     
-    // Ligne 8 (112-127)
+    // Line 8 (112-127)
     (byte) 0xf1, (byte) 0x38, (byte) 0x8c, (byte) 0x23, (byte) 0x4c, (byte) 0xd1, (byte) 0x41, (byte) 0xc1, 
     (byte) 0xde, (byte) 0x97, (byte) 0xdd, (byte) 0x8a, (byte) 0xae, (byte) 0x24, (byte) 0x73, (byte) 0x6f, 
     
-    // Ligne 9 (128-143)
+    // Line 9 (128-143)
     (byte) 0x25, (byte) 0xa6, (byte) 0x33, (byte) 0x55, (byte) 0xfe, (byte) 0x5a, (byte) 0x6c, (byte) 0xc6, 
     (byte) 0x8e, (byte) 0x78, (byte) 0xa3, (byte) 0x80, (byte) 0xa7, (byte) 0x34, (byte) 0xd6, (byte) 0x27, 
     
-    // Ligne 10 (144-159)
+    // Line 10 (144-159)
     (byte) 0x36, (byte) 0x83, (byte) 0xd1, (byte) 0x68, (byte) 0x88, (byte) 0x4d, (byte) 0xaf, (byte) 0xa5, 
     (byte) 0x92, (byte) 0x8b, (byte) 0x83, (byte) 0x29, (byte) 0x51, (byte) 0xa3, (byte) 0x68, (byte) 0x71, 
     
-    // Ligne 11 (160-175)
+    // Line 11 (160-175)
     (byte) 0x5d, (byte) 0x14, (byte) 0xe6, (byte) 0x07, (byte) 0x38, (byte) 0xc7, (byte) 0xdb, (byte) 0xc8, 
     (byte) 0xd8, (byte) 0x6d, (byte) 0x72, (byte) 0x8d, (byte) 0x8e, (byte) 0x7f, (byte) 0x7c, (byte) 0x63, 
     
-    // Ligne 12 (176-191)
+    // Line 12 (176-191)
     (byte) 0x66, (byte) 0xe5, (byte) 0xf1, (byte) 0xda, (byte) 0x18, (byte) 0x6f, (byte) 0xac, (byte) 0x39, 
     (byte) 0xca, (byte) 0x27, (byte) 0x6d, (byte) 0x6d, (byte) 0x06, (byte) 0x1f, (byte) 0x76, (byte) 0x43, 
     
-    // Ligne 13 (192-207)
+    // Line 13 (192-207)
     (byte) 0xd8, (byte) 0x34, (byte) 0x0d, (byte) 0xea, (byte) 0x45, (byte) 0xf3, (byte) 0x6e, (byte) 0x58, 
     (byte) 0xfb, (byte) 0x9e, (byte) 0x93, (byte) 0x3e, (byte) 0x75, (byte) 0xf1, (byte) 0x16, (byte) 0xf7, 
     
-    // Ligne 14 (208-223)
+    // Line 14 (208-223)
     (byte) 0x3a, (byte) 0x26, (byte) 0x05, (byte) 0xc2, (byte) 0xed, (byte) 0xea, (byte) 0x20, (byte) 0x0f, 
     (byte) 0xc3, (byte) 0xf9, (byte) 0xe0, (byte) 0xc4, (byte) 0xbd, (byte) 0xca, (byte) 0x73, (byte) 0x91, 
     
-    // Ligne 15 (224-239)
+    // Line 15 (224-239)
     (byte) 0x4f, (byte) 0x8a, (byte) 0x31, (byte) 0xe0, (byte) 0x6d, (byte) 0x84, (byte) 0x30, (byte) 0x8b, 
     (byte) 0xe3, (byte) 0x6d, (byte) 0xec, (byte) 0x5f, (byte) 0x01, (byte) 0x26, (byte) 0xf4, (byte) 0x49, 
     
-    // Ligne 16 (240-255)
+    // Line 16 (240-255)
     (byte) 0x3d, (byte) 0x20, (byte) 0xce, (byte) 0xef, (byte) 0xcb, (byte) 0x01, (byte) 0x73, (byte) 0xf7, 
     (byte) 0x07, (byte) 0x1d, (byte) 0x34, (byte) 0x74, (byte) 0xb4, (byte) 0x45, (byte) 0x56, (byte) 0xc7 
 };
 
 
     
-// Le tableau est complété de 254 zéros non significatifs pour atteindre 256 bytes
-// Le tableau est complété de 254 zéros non significatifs pour atteindre 256 bytes
+// The array is padded with 254 leading zeros to reach 256 bytes
+// The array is padded with 254 leading zeros to reach 256 bytes
 
 
-    // Accumulation de x (P1=0x01)
+    // Accumulation of x (P1=0x01)
     public static void main(String[] args) {
         try {
             CardTerminal terminal = HostUtils.connectToCard();
@@ -233,20 +233,20 @@ public static final byte[] E_BYTES = {
             
             APDUBIBO apduChannel = new APDUBIBO(new CardChannelToBIBOWrapper(card.getBasicChannel()));
 
-            System.out.println(" Connexion à la carte établie pour le CALCUL.");
+            System.out.println(" Connection to the card established for the CALCULATION.");
 
-            // Étape de Calcul
+            // Calculation step
             /*byte[] x_bytes = new byte[KEY_SIZE_BYTES];
             new SecureRandom().nextBytes(x_bytes); */
             
-                   System.out.println("\n--- Déclenchement du Calcul Complexe (CLA=80, INS=03) ---");
-            System.out.println("Entité x (" + KEY_SIZE_BYTES + " bytes) générée aléatoirement.");
+                   System.out.println("\n--- Triggering the Complex Calculation (CLA=80, INS=03) ---");
+            System.out.println("Value x (" + KEY_SIZE_BYTES + " bytes) randomly generated.");
 
-            // Exécution du calcul fragmenté
+            // Execution of the fragmented calculation
             byte[] T_bytes = doComplexCalculation(apduChannel,x_bytes);
 
             // ---------------------------------------------------------------
-            // Le reste de la logique de vérification et de déconnexion
+            // The rest of the verification and disconnection logic
             // ---------------------------------------------------------------
                 BigInteger T_actual = new BigInteger(1,T_bytes);
                 
@@ -256,20 +256,20 @@ public static final byte[] E_BYTES = {
                 BigInteger xretour = T_actual.modPow(e,N);
 
                 if (xretour.compareTo(x)==0) {
-                    System.out.println("Succes ! le challenge a été rempli");
+                    System.out.println("Success! The challenge has been met");
                     Toolkit.getDefaultToolkit().beep(); 
-                    System.out.println("Le bip a été émis (si supporté par le système)."+"A ne pas afficher en prod");
+                    System.out.println("The beep was emitted (if supported by the system)."+"Do not display in production");
                 } else {
-                    System.err.println(" Échec! Les résultats ne correspondent pas.");
+                    System.err.println(" Failure! The results do not match.");
                 }
             
      
             
             card.disconnect(false);
-            System.out.println("\n Déconnexion de la carte.");
+            System.out.println("\n Card disconnected.");
             
         } catch (Exception e) {
-            System.err.println("\n Erreur critique lors du calcul : " + e.getMessage());
+            System.err.println("\n Critical error during the calculation: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -277,71 +277,71 @@ public static final byte[] E_BYTES = {
      private static byte[] doComplexCalculation(APDUBIBO apduchannel, byte[] x_bytes) throws CardException {
         
 
-        System.out.println("Fragmentation de x (" + x_bytes.length + " bytes) par blocs de " + MAX_FRAGMENT_SIZE + " bytes pour le calcul.");
+        System.out.println("Fragmenting x (" + x_bytes.length + " bytes) into blocks of " + MAX_FRAGMENT_SIZE + " bytes for the calculation.");
         PlaintextKeys keys = PlaintextKeys.fromKeys(KEY_ENC_BYTES, KEY_MAC_BYTES, KEY_DEK_BYTES);
         keys.setVersion(KEY_VERSION);
         
-        // La session est créée avec l'AID de l'ISD pour l'authentification
+        // The session is created with the ISD AID for authentication
         GPSession session = new GPSession(apduchannel, DEFAULT_ISD_AID);
         
-        // Mode de session à MAC SEULEMENT (pour l'étape 2)
+        // Session mode set to MAC ONLY (for step 2)
         EnumSet<APDUMode> sessionSecurityLevel = EnumSet.of(APDUMode.MAC); 
         
-        // Déclaration des variables de réponse
+        // Declaration of the response variables
         byte[] rawResponse;
         apdu4j.core.ResponseAPDU response;
         
-        // --- ÉTAPE 1: Sélection Manuelle de l'ISD (Mode PLAIN) ---
-        System.out.println("Sélection manuelle de l'ISD " + DEFAULT_ISD_AID + "...");
+        // --- STEP 1: Manual ISD Selection (PLAIN mode) ---
+        System.out.println("Manually selecting the ISD " + DEFAULT_ISD_AID + "...");
         
         CommandAPDU isdSelectApdu = new CommandAPDU(0x00, 0xA4, 0x04, 0x00, DEFAULT_ISD_AID.getBytes());
         try {
             rawResponse = apduchannel.transceive(isdSelectApdu.getBytes());
             ResponseAPDU isdSelectResponse = new ResponseAPDU(rawResponse);
             if (isdSelectResponse.getSW() != 0x9000) {
-                System.err.println("   - Échec de la sélection de l'ISD (SW: " + Integer.toHexString(isdSelectResponse.getSW()) + ")");
+                System.err.println("   - ISD selection failed (SW: " + Integer.toHexString(isdSelectResponse.getSW()) + ")");
                 throw new CardException("ISD selection failed before secure channel open.");
             }
-            System.out.println("   - ISD sélectionné (SW: 9000)");
+            System.out.println("   - ISD selected (SW: 9000)");
         } catch (RuntimeException e) { 
-             System.err.println("   - Erreur de transmission de la sélection de l'ISD: " + e.getMessage());
+             System.err.println("   - Transmission error during ISD selection: " + e.getMessage());
              throw new CardException("ISD selection failed.", e);
         }
 
-        // --- ÉTAPE 2: Ouverture du Canal Sécurisé (sur l'ISD) ---
+        // --- STEP 2: Opening the Secure Channel (on the ISD) ---
         try {
-            System.out.println("Ouverture Session Sécurisée (MAC SEULEMENT pour établissement)...");
+            System.out.println("Opening Secure Session (MAC ONLY for establishment)...");
             session.openSecureChannel(keys,
             new GPSecureChannelVersion(GPSecureChannelVersion.SCP.SCP03, KEY_VERSION),
             null,
             sessionSecurityLevel); 
-            System.out.println("Session Sécurisée OK (MAC SEULEMENT).");
+            System.out.println("Secure Session OK (MAC ONLY).");
         } catch (Exception e) { 
-             System.err.println("Échec de l'ouverture du canal sécurisé. Erreur: " + e.getMessage());
+             System.err.println("Failed to open the secure channel. Error: " + e.getMessage());
              e.printStackTrace();
-             throw new CardException("Échec de l'ouverture du canal sécurisé.", e);
+             throw new CardException("Failed to open the secure channel.", e);
         }
             
-        // --- ÉTAPE 3: Sélection de l'Applet (Mode PLAIN) ---
-        System.out.println("Sélection de l'Applet " + APPLET_AID + "...");
+        // --- STEP 3: Applet Selection (PLAIN mode) ---
+        System.out.println("Selecting the Applet " + APPLET_AID + "...");
         CommandAPDU selectApdu = new CommandAPDU(0x00, 0xA4, 0x04, 0x00, APPLET_AID.getBytes());
         
         try {
-            // Utiliser le canal APDU brut (PLAIN) pour la sélection de l'Applet
+            // Use the raw APDU channel (PLAIN) for Applet selection
             rawResponse = apduchannel.transceive(selectApdu.getBytes()); 
             ResponseAPDU selectResponse = new ResponseAPDU(rawResponse);
             
             if (selectResponse.getSW() != 0x9000) {
-                 System.err.println("   - Échec de la sélection de l'Applet (SW: " + Integer.toHexString(selectResponse.getSW()) + ")");
+                 System.err.println("   - Applet selection failed (SW: " + Integer.toHexString(selectResponse.getSW()) + ")");
                  throw new CardException("Applet selection failed in secure channel.");
             }
-            System.out.println("   - Applet sélectionnée (SW: 9000)");
+            System.out.println("   - Applet selected (SW: 9000)");
         } catch (RuntimeException e) { 
-             System.err.println("   - Erreur de transmission de la sélection de l'Applet: " + e.getMessage());
+             System.err.println("   - Transmission error during Applet selection: " + e.getMessage());
              throw new CardException("Applet selection failed (IO Error).", e);
         }
 
-// Accumulation de x (P1=0x01)
+// Accumulation of x (P1=0x01)
 
 
         int offset = 0;
@@ -359,46 +359,46 @@ public static final byte[] E_BYTES = {
              if (blockCount == 1) { 
                 insToSend = INS_ACCU_X_BLOCK1;
             }
-            // APDU : CLA=80, INS=03, P1=00, P2={BlockIndex}, Lc={FragmentSize}, DATA
+            // APDU: CLA=80, INS=03, P1=00, P2={BlockIndex}, Lc={FragmentSize}, DATA
            // CommandAPDU calcApdu = new CommandAPDU(CLA_CALC, INS_DO_CALC, 0x00, blockCount, fragment);
             //CommandAPDU calcApdu = new CommandAPDU((byte)0x84, INS_DO_CALC, 0x00, blockCount, fragment);
             //CommandAPDU accuApdu = new CommandAPDU((byte)0x84, INS_ACCUMULATE_DATA, 0x00, blockCount, fragment);
             CommandAPDU accuApdu = new CommandAPDU(CLA_CALC, insToSend, 0x00, 0x00, fragment);
-            // session.transmit() applique le MAC et transmet à l'Applet sélectionnée
+            // session.transmit() applies the MAC and transmits to the selected Applet
             try {
                 response = session.transmit(accuApdu); 
             } catch (IOException e) {
-                System.err.println("Erreur de transmission pour le bloc de calcul " + blockCount + ".");
-                throw new CardException("Calcul failed due to secure channel error.", e);
+                System.err.println("Transmission error for calculation block " + blockCount + ".");
+                throw new CardException("Calculation failed due to secure channel error.", e);
             }
             
             if (response.getSW() != 0x9000) {
-                System.err.println("   - Échec ou statut inattendu du bloc " + blockCount + " (SW: " + Integer.toHexString(response.getSW()) + ")");
-                throw new CardException("Calcul failed at fragmented block " + blockCount + ".");
+                System.err.println("   - Failure or unexpected status for block " + blockCount + " (SW: " + Integer.toHexString(response.getSW()) + ")");
+                throw new CardException("Calculation failed at fragmented block " + blockCount + ".");
             }
             
-            System.out.println("   - Bloc " + blockCount + " de x envoyé (SW: 9000)");
+            System.out.println("   - Block " + blockCount + " of x sent (SW: 9000)");
 
             offset += length;
             blockCount++;
         }
         
-         System.out.println("   - Tous les blocs de x envoyés. Le calcul est terminé sur la carte (SW: 9000).");
+         System.out.println("   - All blocks of x sent. The calculation is finished on the card (SW: 9000).");
         CommandAPDU finalCalcApdu = new CommandAPDU((byte)0x84, INS_DO_CALC, 0x00, 0x00);
-        System.out.println(" Commandes OK !");
+        System.out.println(" Commands OK!");
        
         try {
-            // La réponse finale contient le statut de l'exécution (9000), PAS le résultat complet.
+            // The final response contains the execution status (9000), NOT the full result.
             System.out.println(" session transmit?");
             response = session.transmit(finalCalcApdu);
             System.out.println(" session transmit OK");
 
            /* if (response.getSW() != 0x9000) {
-                System.err.println("   - Échec du déclenchement du calcul final (SW: " + Integer.toHexString(response.getSW()) + ")");
+                System.err.println("   - Failed to trigger the final calculation (SW: " + Integer.toHexString(response.getSW()) + ")");
                 throw new CardException("Failed to trigger final calculation.");
             }*/
         } catch (IOException e) {
-            // AJOUT DU BLOC CATCH POUR GÉRER L'IOException
+            // ADDED CATCH BLOCK TO HANDLE THE IOException
             throw new CardException("Failed to transmit final calculation command.", e);
         }
         return getResult(session); 
@@ -406,28 +406,28 @@ public static final byte[] E_BYTES = {
 
 
   private static byte[] getResult(GPSession session) throws CardException {
-        // Le résultat T de 256 bytes sera assemblé ici
+        // The 256-byte result T will be assembled here
         byte[] T_bytes = new byte[KEY_SIZE_BYTES];
         
-        //System.out.println("\n--- Récupération du Résultat Fragmenté (T) ---");
+        //System.out.println("\n--- Retrieving the Fragmented Result (T) ---");
 
         for (byte blockIndex = 0; blockIndex < KEY_SIZE_BYTES / MAX_FRAGMENT_SIZE; blockIndex++) {
             try {
                 // INS_GET_RESULT (0x04)
-                // P1 = blockIndex (0x00 ou 0x01)
+                // P1 = blockIndex (0x00 or 0x01)
                 // P2 = 0x00
                 // Le = MAX_FRAGMENT_SIZE (128 bytes)
                 CommandAPDU getResultApdu = new CommandAPDU(CLA_CALC, INS_GET_RESULT, 0x00, blockIndex, MAX_FRAGMENT_SIZE);
                 ResponseAPDU response = session.transmit(getResultApdu);
 
                 if (response.getSW() == 0x9000 ) {
-                   System.out.println("   - Fragment " + blockIndex + " reçu (SW: 9000)."+" Attention : A ne pas afficher en prod");
-                    // Assembler le fragment dans le tableau final
+                   System.out.println("   - Fragment " + blockIndex + " received (SW: 9000)."+" Warning: Do not display in production");
+                    // Assemble the fragment into the final array
                     System.arraycopy(response.getData(), 0, T_bytes, blockIndex * MAX_FRAGMENT_SIZE, MAX_FRAGMENT_SIZE);
                     BigInteger T_bloc = new BigInteger(1,response.getData());
-                    System.out.println("bloc de T numero "+ blockIndex+": "+ T_bloc.toString(16)+" Attention : A ne pas afficher en prod");
+                    System.out.println("T block number "+ blockIndex+": "+ T_bloc.toString(16)+" Warning: Do not display in production");
                 } else {
-                    System.err.println("   - Échec de la récupération du fragment " + blockIndex + " (SW: " + Integer.toHexString(response.getSW()) + ")");
+                    System.err.println("   - Failed to retrieve fragment " + blockIndex + " (SW: " + Integer.toHexString(response.getSW()) + ")");
                     throw new CardException("Failed to get calculation result fragment " + blockIndex + ".");
                 }
             } catch (IOException e) {
@@ -435,14 +435,14 @@ public static final byte[] E_BYTES = {
             }
         }
         
-        //System.out.println("Résultat T (256 bytes) entièrement réassemblé.");
+        //System.out.println("Result T (256 bytes) fully reassembled.");
         BigInteger Tbit = new BigInteger(1,T_bytes);
-        System.out.println("Resultat avec fragemention :"+Tbit.toString(16)+" Attention : A ne pas afficher en prod");
+        System.out.println("Result with fragmentation: "+Tbit.toString(16)+" Warning: Do not display in production");
         return T_bytes;
     }
 
 
-    // --- Fonctions utilitaires ---
+    // --- Utility functions ---
     private static byte[] hexStringToByteArray(String s) {
         int len = s.length();
         if (len % 2 != 0) {

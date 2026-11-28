@@ -19,49 +19,49 @@ public class ComplexCalcApplet extends Applet {
     private BigNat init_big_nat_ref;
     private byte[] init_accumulation_buffer; 
 
-    // Commandes
+    // Commands
     final static byte CLA_INIT = (byte) 0x80;
     final static byte CLA_CALC = (byte) 0x80;
     
-    // --- Anciennes commandes (Maintenues, mais déconseillées pour la fragmentation) ---
+    // --- Old commands (Kept, but not recommended for fragmentation) ---
     final static byte INS_INIT = (byte) 0x10; 
     final static byte INS_DO_CALC = (byte) 0x03;
     final static byte INS_ACCUMULATE_DATA = (byte) 0x05;
     
-    // --- NOUVELLES INSTRUCTIONS pour la Fragmentation (P1 et P2 fixés à 0x00 côté Hôte) ---
-    final static byte INS_GET_RESULT = (byte) 0x04; // Récupération du résultat (Fragmentée)
+    // --- NEW INSTRUCTIONS for Fragmentation (P1 and P2 fixed to 0x00 on the Host side) ---
+    final static byte INS_GET_RESULT = (byte) 0x04; // Result retrieval (Fragmented)
     
-    // Accumulation de x (256 bytes)
+    // Accumulation of x (256 bytes)
     final static byte INS_ACCU_X_BLOCK0 = (byte) 0x06; 
-    final static byte INS_ACCU_X_BLOCK1 = (byte) 0x07; // Finalisation de l'accumulation de x
+    final static byte INS_ACCU_X_BLOCK1 = (byte) 0x07; // Finalization of the accumulation of x
 
-    // Initialisation des Constantes (256 bytes)
+    // Initialization of the Constants (256 bytes)
     final static byte INS_INIT_N_BLOCK0 = (byte) 0x11;
-    final static byte INS_INIT_N_BLOCK1 = (byte) 0x12; // Finalisation de n
+    final static byte INS_INIT_N_BLOCK1 = (byte) 0x12; // Finalization of n
     final static byte INS_INIT_COEFF2_BLOCK0 = (byte) 0x13;
-    final static byte INS_INIT_COEFF2_BLOCK1 = (byte) 0x14; // Finalisation de coeff2
+    final static byte INS_INIT_COEFF2_BLOCK1 = (byte) 0x14; // Finalization of coeff2
     final static byte INS_INIT_INV6_BLOCK0 = (byte) 0x15;
-    final static byte INS_INIT_INV6_BLOCK1 = (byte) 0x16; // Finalisation de inv6
+    final static byte INS_INIT_INV6_BLOCK1 = (byte) 0x16; // Finalization of inv6
     final static byte INS_INIT_DELTA_BLOCK0 = (byte) 0x17;
-    final static byte INS_INIT_DELTA_BLOCK1 = (byte) 0x18; // Finalisation de delta
+    final static byte INS_INIT_DELTA_BLOCK1 = (byte) 0x18; // Finalization of delta
     final static short BUFFER_MARGIN = 20;
     //private byte result_fragment_index;
     private byte[] result_fragment_index_array;
 
-    // --- Constantes de Taille ---
+    // --- Size Constants ---
     private final static short KEY_SIZE_BYTES = 256; 
     private final static short DELTA_SIZE_BYTES = 256;
-    private final static short FRAGMENT_SIZE = 128; // 2 fragments de 128 bytes pour 256 bytes
+    private final static short FRAGMENT_SIZE = 128; // 2 fragments of 128 bytes for 256 bytes
     private BigNat EXP_TWO; 
     private BigNat EXP_THREE;
-    // --- OBJETS PERSISTANTS (EEPROM) ---
+    // --- PERSISTENT OBJECTS (EEPROM) ---
     private BigNat n;
     private BigNat coeff2;
     private BigNat inv6;
     private BigNat delta;
     private BigNat T; 
     private byte[] x_accumul;
-    // --- OBJETS TRANSIENTS (RAM) ---
+    // --- TRANSIENT OBJECTS (RAM) ---
     private BigNat x; 
 
     private ResourceManager rm;
@@ -73,30 +73,30 @@ public class ComplexCalcApplet extends Applet {
     private ComplexCalcApplet() {}
 
     private void allocateAndRegister() {
-        // GARDER 512 POUR L'INSTALLATION (contrainte physique)
-        // Correction de l'erreur de constructeur: rm = new ResourceManager(type, size);
+        // KEEP 512 FOR INSTALLATION (physical constraint)
+        // Fix for the constructor error: rm = new ResourceManager(type, size);
         rm = new ResourceManager(JCSystem.MEMORY_TYPE_PERSISTENT, (short) 2048); 
-        // L'appel rm.init() n'existe pas ou n'est pas nécessaire dans cette version, on le retire
+        // The rm.init() call does not exist or is not needed in this version, so it is removed
 
-        // Allocations PERSISTANTES (EEPROM)
-        // Correction: Les BigNat doivent être alloués avec MEMORY_TYPE_PERSISTENT (0), pas (byte) 0
+        // PERSISTENT allocations (EEPROM)
+        // Fix: BigNat objects must be allocated with MEMORY_TYPE_PERSISTENT (0), not (byte) 0
         n      = new BigNat(KEY_SIZE_BYTES, JCSystem.MEMORY_TYPE_PERSISTENT, rm);
        coeff2 = new BigNat(KEY_SIZE_BYTES, JCSystem.MEMORY_TYPE_PERSISTENT, rm);
         inv6   = new BigNat(KEY_SIZE_BYTES, JCSystem.MEMORY_TYPE_PERSISTENT, rm);
         delta  = new BigNat(DELTA_SIZE_BYTES, JCSystem.MEMORY_TYPE_PERSISTENT, rm);
         T      = new BigNat(KEY_SIZE_BYTES, JCSystem.MEMORY_TYPE_PERSISTENT, rm);
         
-        // Nouveau buffer d'accumulation
+        // New accumulation buffer
         x_accu = new BigNat(KEY_SIZE_BYTES, JCSystem.MEMORY_TYPE_TRANSIENT_RESET, rm);
         
         x_accumul = JCSystem.makeTransientByteArray((short)(KEY_SIZE_BYTES + BUFFER_MARGIN), JCSystem.CLEAR_ON_RESET);
         
-        // Allocations TRANSIENTES (RAM)
+        // TRANSIENT allocations (RAM)
         x = new BigNat(KEY_SIZE_BYTES, JCSystem.MEMORY_TYPE_TRANSIENT_RESET, rm);
         init_accumulation_buffer = JCSystem.makeTransientByteArray((short)(KEY_SIZE_BYTES + BUFFER_MARGIN), JCSystem.CLEAR_ON_RESET); 
         result_fragment_index_array = JCSystem.makeTransientByteArray((short) 1, JCSystem.CLEAR_ON_RESET);
-        // Correction: Les BigNat EXP_TWO/THREE doivent être persistants ou transitoires.
-        // On les laisse en PERSISTANT comme dans votre code, mais on corrige le type:
+        // Fix: The BigNat objects EXP_TWO/THREE must be persistent or transient.
+        // We leave them PERSISTENT as in your code, but we fix the type:
         EXP_TWO = new BigNat((short) 1, JCSystem.MEMORY_TYPE_PERSISTENT, rm); 
         byte[] val = {0x02};
   
@@ -105,7 +105,7 @@ public class ComplexCalcApplet extends Applet {
         byte[] val2 = {0x03};
         EXP_THREE.fromByteArray(val2, (short) 0, (short) 1);
         
-        // ALLOCATION RSA POUR ACCÉLÉRATION modExp
+        // RSA ALLOCATION FOR modExp ACCELERATION
         rsaKey = (RSAPrivateKey) KeyBuilder.buildKey(
             KeyBuilder.TYPE_RSA_PRIVATE,
             (short) (KEY_SIZE_BYTES*8), 
@@ -120,17 +120,17 @@ public class ComplexCalcApplet extends Applet {
     }
     
     /**
-     * Exponentiation modulaire (base^exp mod mod) utilisant l'accélération RSA.
+     * Modular exponentiation (base^exp mod mod) using RSA acceleration.
      */
    private void modExp_Accelerated(BigNat base, BigNat exp, BigNat mod, BigNat result) {
     
-    // 1. Charger le module (n) et l'exposant (delta) dans la clé RSA
+    // 1. Load the modulus (n) and the exponent (delta) into the RSA key
     short size = mod.length();
     byte[] tmp = new byte[size];
     short sizeexp = exp.length();
     byte[] tmpexp = new byte[sizeexp];
 
-    // Copier la valeur du BigNat 'mod' dans tmp
+    // Copy the value of the BigNat 'mod' into tmp
     mod.copyToByteArray(tmp, (short) 0);
     exp.copyToByteArray(tmpexp, (short) 0);
 
@@ -140,15 +140,15 @@ public class ComplexCalcApplet extends Applet {
 
     //short resultLen = result.length();
     //byte[] resultBuf = new byte[resultLen];
-    // Charger dans la clé RSA
+    // Load into the RSA key
     rsaKey.setModulus(tmp, (short) 0, size);
     //rsaKey.setModulus(mod.getBytes() , mod.offset, mod.length());
     rsaKey.setExponent(tmpexp, (short) 0, sizeexp);
     
-    // 2. Initialiser le Cipher en mode DÉCHIFFREMENT
+    // 2. Initialize the Cipher in DECRYPT mode
     rsaCipher.init(rsaKey, Cipher.MODE_DECRYPT);
 
-    // 3. Exécuter l'opération (le déchiffrement RSA est base^exp mod mod)
+    // 3. Execute the operation (RSA decryption is base^exp mod mod)
 
 
     
@@ -160,18 +160,18 @@ public class ComplexCalcApplet extends Applet {
             alignedBuf, (short) 0
         );
         
-        // CORRECTION CRITIQUE (FIX ZÉRO) : Alignement du résultat dans alignedBuf
+        // CRITICAL FIX (ZERO FIX): Alignment of the result in alignedBuf
         short offset = (short) (modSize - outputLen);
         
-        // 1. Déplacer les données réelles pour laisser l'espace aux zéros de tête
+        // 1. Move the actual data to leave room for the leading zeros
         Util.arrayCopy(alignedBuf, (short) 0, alignedBuf, offset, outputLen);
         
-        // 2. Remplir l'espace avec des zéros
+        // 2. Fill the space with zeros
         Util.arrayFill(alignedBuf, (short) 0, offset, (byte) 0x00);
         
-        // 3. Copie finale du buffer aligné dans le BigNat 'result'
+        // 3. Final copy of the aligned buffer into the BigNat 'result'
         result.fromByteArray(alignedBuf, (short) 0, modSize); 
-        result.setSize(modSize); // Version 4 arguments si disponible
+        result.setSize(modSize); // 4-argument version if available
         rm.refreshAfterReset();
         /*
         tmp = null;
@@ -181,23 +181,23 @@ public class ComplexCalcApplet extends Applet {
 
 }
  /**
-     * Gère l'accumulation de la variable x via fragmentation.
-     * Détermine l'offset à partir de l'INS. P1 et P2 sont ignorés (fixés à 0x00).
+     * Handles the accumulation of the variable x via fragmentation.
+     * Determines the offset from the INS. P1 and P2 are ignored (fixed to 0x00).
      */
     private void doAccumulation(APDU apdu) {
         byte[] buf = apdu.getBuffer();
-        byte ins = buf[ISO7816.OFFSET_INS]; // Correction: Utilisation de buf[ISO7816.OFFSET_INS]
+        byte ins = buf[ISO7816.OFFSET_INS]; // Fix: Using buf[ISO7816.OFFSET_INS]
         
-        // P1 et P2 sont ignorés et doivent être 0x00 dans l'APDU Host.
+        // P1 and P2 are ignored and must be 0x00 in the Host APDU.
         
-        short len = apdu.setIncomingAndReceive(); // Devrait être 128
+        short len = apdu.setIncomingAndReceive(); // Should be 128
         short off = ISO7816.OFFSET_CDATA;
         
-        short storage_offset = 0; // Par défaut: Bloc 0 (INS_ACCU_X_BLOCK0)
+        short storage_offset = 0; // Default: Block 0 (INS_ACCU_X_BLOCK0)
         //boolean isFinalBlock = false;
-        // 1. Détermination de l'offset en fonction de l'INS
+        // 1. Determining the offset based on the INS
         
-        // --- Vérification de la longueur ---
+        // --- Length check ---
        if (ins == INS_ACCU_X_BLOCK1) {
                 storage_offset = FRAGMENT_SIZE;
               
@@ -205,7 +205,7 @@ public class ComplexCalcApplet extends Applet {
 
         JCSystem.beginTransaction();
  
-        // --- Copie du fragment dans le buffer d'accumulation (256 bytes) ---
+        // --- Copying the fragment into the accumulation buffer (256 bytes) ---
         Util.arrayCopy(buf, off, x_accumul, storage_offset, (short)128);
        
         JCSystem.commitTransaction();
@@ -216,20 +216,20 @@ public class ComplexCalcApplet extends Applet {
     public void process(APDU apdu) {
         byte[] buf = apdu.getBuffer();
 
-        // 1. Gestion de la sélection de l'Applet
+        // 1. Handling Applet selection
         if (selectingApplet()) {
             return;
         }
         
         byte cla = buf[ISO7816.OFFSET_CLA];
-        byte ins = buf[ISO7816.OFFSET_INS]; // Correction: Utilisation de buf[ISO7816.OFFSET_INS]
+        byte ins = buf[ISO7816.OFFSET_INS]; // Fix: Using buf[ISO7816.OFFSET_INS]
         
-        // --- 2. Gestion des commandes d'INITIALISATION (CLA_INIT = 0xB0) ---
+        // --- 2. Handling INITIALIZATION commands (CLA_INIT = 0xB0) ---
         
             switch (ins) {
-                // Ancienne commande (ne supporte pas P1/P2 non nuls)
+                // Old command (does not support non-zero P1/P2)
              
-                // Nouveaux INS pour fragmentation (doivent être traités par initConstants)
+                // New INS for fragmentation (must be handled by initConstants)
                 case INS_INIT_N_BLOCK0:
                 case INS_INIT_N_BLOCK1:
                 case INS_INIT_COEFF2_BLOCK0:
@@ -240,17 +240,17 @@ public class ComplexCalcApplet extends Applet {
                 case INS_INIT_DELTA_BLOCK1:
                     initConstants(apdu);
                     return;
-                case INS_ACCUMULATE_DATA: // Ancienne commande
-                case INS_ACCU_X_BLOCK0: // Nouveau bloc 0
-                case INS_ACCU_X_BLOCK1: // Nouveau bloc 1
+                case INS_ACCUMULATE_DATA: // Old command
+                case INS_ACCU_X_BLOCK0: // New block 0
+                case INS_ACCU_X_BLOCK1: // New block 1
                     doAccumulation(apdu); 
                     return;
                     
-                case INS_DO_CALC: // 0x03 : Calcul final
+                case INS_DO_CALC: // 0x03: Final calculation
                     doCalc(apdu);
                     return;
                     
-                case INS_GET_RESULT: // 0x04 : Récupération du résultat
+                case INS_GET_RESULT: // 0x04: Result retrieval
                     getResult(apdu);
                     return;
 
@@ -260,20 +260,20 @@ public class ComplexCalcApplet extends Applet {
 
         }
         
-        // --- 3. Gestion des commandes de CALCUL (CLA_CALC = 0x80) ---
+        // --- 3. Handling CALCULATION commands (CLA_CALC = 0x80) ---
       
-                // Ancienne commande ou Nouveaux INS pour accumulation
+                // Old command or New INS for accumulation
                 
        
         
     private void initConstants(APDU apdu) {
         byte[] buf = apdu.getBuffer();
-        byte ins = buf[ISO7816.OFFSET_INS]; // Correction: Utilisation de buf[ISO7816.OFFSET_INS]
+        byte ins = buf[ISO7816.OFFSET_INS]; // Fix: Using buf[ISO7816.OFFSET_INS]
         
-        // --- Si l'Hôte utilise l'ancienne commande INS_INIT (P1/P2 non nuls) ---
-        // Cette branche est maintenue pour compatibilité, mais devrait échouer avec SCP03 si P2 != 0x00
+        // --- If the Host uses the old INS_INIT command (non-zero P1/P2) ---
+        // This branch is kept for compatibility, but should fail with SCP03 if P2 != 0x00
 
-        // --- NOUVELLE LOGIQUE : INS_INIT_X_BLOCKY (P1/P2 sont 0x00) ---
+        // --- NEW LOGIC: INS_INIT_X_BLOCKY (P1/P2 are 0x00) ---
         
         short len = apdu.setIncomingAndReceive();
         short off = ISO7816.OFFSET_CDATA;
@@ -281,7 +281,7 @@ public class ComplexCalcApplet extends Applet {
         short storage_offset = 0;
         boolean isFinalBlock = false;
 
-        // 1. Détermination de l'objet (BigNat) et de l'offset en fonction de l'INS
+        // 1. Determining the object (BigNat) and the offset based on the INS
         if (ins == INS_INIT_N_BLOCK0 || ins == INS_INIT_N_BLOCK1) {
             init_big_nat_ref = n;
             if (ins == INS_INIT_N_BLOCK1) {
@@ -307,26 +307,26 @@ public class ComplexCalcApplet extends Applet {
                 isFinalBlock = true;
             }
         } else {
-            // Devrait être traité par le process, mais en cas d'appel direct
+            // Should be handled by process, but in case of a direct call
             ISOException.throwIt(ISO7816.SW_INS_NOT_SUPPORTED);
         }
 
-        // Vérification de sécurité: chaque fragment doit être de 128 bytes
+        // Safety check: each fragment must be 128 bytes
       
 
-        // --- Début de la Transaction (CRITIQUE) ---
+        // --- Start of the Transaction (CRITICAL) ---
         JCSystem.beginTransaction(); 
 
-        // 2. Copie du fragment dans le buffer temporaire
+        // 2. Copying the fragment into the temporary buffer
         Util.arrayCopy(buf, off, init_accumulation_buffer, storage_offset,( short)128); 
 
-        // 3. Finalisation SI c'est le bloc final (INS_X_BLOCK1)
+        // 3. Finalization IF this is the final block (INS_X_BLOCK1)
         if (isFinalBlock) { 
-            // Écriture des 256 bytes complets dans le BigNat permanent
+            // Writing the full 256 bytes into the permanent BigNat
             init_big_nat_ref.fromByteArray(init_accumulation_buffer, (short) 0, KEY_SIZE_BYTES);
         }
         
-        // --- Fin de la Transaction et Libération des Ressources (CRITIQUE pour le SW: 6F00) ---
+        // --- End of the Transaction and Release of Resources (CRITICAL for SW: 6F00) ---
         JCSystem.commitTransaction(); 
         rm.refreshAfterReset();
         
@@ -335,7 +335,7 @@ public class ComplexCalcApplet extends Applet {
     private void doCalc(APDU apdu) {
         byte[] buf = apdu.getBuffer();
     
-        // 1. Charger le BigNat x avec les 256 octets complets du buffer d'accumulation
+        // 1. Load the BigNat x with the full 256 bytes of the accumulation buffer
         //JCSystem.beginTransaction(); 
         x.fromByteArray(x_accumul, (short) 0,  KEY_SIZE_BYTES);
         //JCSystem.commitTransaction(); 
@@ -343,7 +343,7 @@ public class ComplexCalcApplet extends Applet {
         //T.fromByteArray(val, (short) 0, (short) 256);
         T.copy(x); 
         // T = x³ mod n
-        //modExp_Accelerated(x, EXP_THREE, n, T); // Correction: modExp_Accelerated est une méthode de l'Applet
+        //modExp_Accelerated(x, EXP_THREE, n, T); // Fix: modExp_Accelerated is a method of the Applet
         T.modMult(x,n);
         T.modMult(x,n);
         
@@ -356,55 +356,55 @@ public class ComplexCalcApplet extends Applet {
         // + x
         T.modAdd(x, n); 
   
-        // 2. Calcul de la Partie Droite : x = x^Δ
+        // 2. Computing the Right-Hand Part: x = x^Δ
         //x.modExp(delta,n);
         modExp_Accelerated(x, delta, n, x);
-        // 3. Calcul Final: T = T * x^Δ
+        // 3. Final Calculation: T = T * x^Δ
         T.modMult(x,n);
 
-        // L'Applet doit désormais attendre une commande INS_GET_RESULT pour envoyer la réponse fragmentée.
-        // On ne fait plus de apdu.sendBytesLong() ici.
+        // The Applet must now wait for an INS_GET_RESULT command to send the fragmented response.
+        // We no longer call apdu.sendBytesLong() here.
         
-        // Le SW: 9000 est retourné implicitement.
+        // SW: 9000 is returned implicitly.
         JCSystem.beginTransaction();
-        // Plus de transaction nécessaire.
+        // No transaction needed anymore.
         
-        Util.arrayFillNonAtomic(result_fragment_index_array, (short) 0, (short) 1, (byte) 0); // Réinitialisation de l'index
+        Util.arrayFillNonAtomic(result_fragment_index_array, (short) 0, (short) 1, (byte) 0); // Resetting the index
         JCSystem.commitTransaction();
         rm.refreshAfterReset();
     }
 
     /**
-     * Récupère le résultat (T) par fragments de 128 bytes.
-     * P1 est utilisé pour l'index du bloc (0 ou 1) de T. P2 doit être 0x00.
+     * Retrieves the result (T) in 128-byte fragments.
+     * P1 is used for the block index (0 or 1) of T. P2 must be 0x00.
      */
     private void getResult(APDU apdu) {
         byte[] buf = apdu.getBuffer();
         
-        // P1 est utilisé pour l'index du bloc (0 ou 1)
+        // P1 is used for the block index (0 or 1)
         
-        // Obtenir Le (longueur requise)
+        // Get Le (required length)
         short le = apdu.setOutgoing(); 
-        short fragment_len = le; // Devrait être 128
+        short fragment_len = le; // Should be 128
         
        
         byte current_index = result_fragment_index_array[0];
         
         short data_off = ISO7816.OFFSET_CDATA;
         short offset = (short) (current_index * FRAGMENT_SIZE);
-        // 1. Copier T (256 bytes) dans le buffer APDU 
+        // 1. Copy T (256 bytes) into the APDU buffer 
          byte[] buf2 = new byte[256];
          byte[] bufpart = new byte[128];
         T.copyToByteArray(buf2, (short) 0); 
 
-        // 2. Déplacer le fragment demandé au début de la zone de données
+        // 2. Move the requested fragment to the beginning of the data area
        Util.arrayCopy(buf2,offset,bufpart, (short)0, (short)128);
        
-        // 3. Envoyer le fragment
+        // 3. Send the fragment
         apdu.setOutgoingLength((short)128);
         apdu.sendBytesLong(bufpart,(short) 0, (short)128); 
        
-       result_fragment_index_array[0]++; // Index devient 1 (puis 2)
+       result_fragment_index_array[0]++; // Index becomes 1 (then 2)
        
     }
 }

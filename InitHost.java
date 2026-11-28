@@ -10,7 +10,7 @@ import apdu4j.core.CommandAPDU;
 import apdu4j.core.ResponseAPDU;
 import apdu4j.core.BIBO;
 
-// Imports GlobalPlatform
+// GlobalPlatform imports
 import pro.javacard.gp.GPCardKeys;
 import pro.javacard.capfile.AID;
 import pro.javacard.gp.GPKeyInfo;
@@ -26,14 +26,14 @@ import java.security.GeneralSecurityException;
 
 
 import java.util.EnumSet;
-import java.util.Arrays; // Ajouté pour Arrays.copyOfRange
+import java.util.Arrays; // Added for Arrays.copyOfRange
 
 import static apdu4j.core.HexUtils.hex2bin;
 import static pro.javacard.gp.GPCardKeys.KeyPurpose;
 
 
 
-// CLASSE D'AIDE CORRIGÉE (Correction 2 & 3)
+// CORRECTED HELPER CLASS (Fix 2 & 3)
 class CardChannelToBIBOWrapper implements BIBO {
     private final CardChannel channel;
 
@@ -41,26 +41,26 @@ class CardChannelToBIBOWrapper implements BIBO {
         this.channel = channel;
     }
 
-    // CORRECTION 1: Suppression de 'throws IOException'
+    // FIX 1: Removed 'throws IOException'
     @Override
     public byte[] transceive(byte[] command) {
         try {
-            // Utilisation du nom qualifié complet pour CommandAPDU standard
+            // Using the fully qualified name for the standard CommandAPDU
             return channel.transmit(new javax.smartcardio.CommandAPDU(command)).getBytes();
         } catch (CardException e) {
-            // CORRECTION 2: Enveloppe l'exception dans une RuntimeException
+            // FIX 2: Wraps the exception in a RuntimeException
             throw new RuntimeException("Card communication failed", e);
         }
     }
 
-    // close() ne doit pas déclarer d'exception
+    // close() must not declare an exception
     @Override
     public void close() {
-        // Optionnel
+        // Optional
     }
 }
 public class InitHost {
-    // Constantes GlobalPlatform
+    // GlobalPlatform constants
     private static final int KEY_VERSION = 0;
     private static final byte[] KEY_ENC_BYTES = hexStringToByteArray("404142434445464748494A4B4C4D4E4F");
     private static final byte[] KEY_MAC_BYTES = hexStringToByteArray("404142434445464748494A4B4C4D4E4F");
@@ -70,7 +70,7 @@ public class InitHost {
 
     public static final AID APPLET_AID = new AID(hex2bin("4A434D6174684C69625554"));
 
-    // Commandes Applet
+    // Applet commands
     final static byte CLA_CALC = (byte) 0x80;
       final static byte INS_DO_CALC = (byte) 0x03;
     final static byte INS_INIT = (byte) 0x03;
@@ -80,15 +80,15 @@ public class InitHost {
     final static byte INS_ACCU_X_BLOCK1 = (byte) 0x07;
  
 
-    // --- TAILLE DE CLÉ (2048 BITS) ---
+    // --- KEY SIZE (2048 BITS) ---
     private final static short KEY_SIZE_BYTES = 256; 
     
     // --- FRAGMENTATION ---
-    private static final int MAX_FRAGMENT_SIZE = 128; // 2 blocs de 128 bytes pour 256 bytes
+    private static final int MAX_FRAGMENT_SIZE = 128; // 2 blocks of 128 bytes for 256 bytes
 
     
-    // --- Constantes extraites de InitHost.java (256 bytes / 512 hex chars) ---
-    // --- Constantes extraites de InitHost.java (256 bytes / 512 hex chars) ---
+    // --- Constants extracted from InitHost.java (256 bytes / 512 hex chars) ---
+    // --- Constants extracted from InitHost.java (256 bytes / 512 hex chars) ---
 
     
 
@@ -218,10 +218,10 @@ public static final byte[] INV6_BYTES = {
 
 
     
-// Le tableau est complété de 254 zéros non significatifs pour atteindre 256 bytes
-// Le tableau est complété de 254 zéros non significatifs pour atteindre 256 bytes
+// The array is padded with 254 leading zeros to reach 256 bytes
+// The array is padded with 254 leading zeros to reach 256 bytes
 public static final byte[] DELTA_BYTES = {
-    // 254 bytes de padding 0x00 (0 à 253)
+    // 254 bytes of 0x00 padding (0 to 253)
     (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, 
     (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, 
     (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, 
@@ -255,17 +255,17 @@ public static final byte[] DELTA_BYTES = {
     (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, 
     (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x07, (byte) 0x3C  
        
-    // Valeur réelle (0x73C) - Les deux derniers bytes
+    // Actual value (0x73C) - The last two bytes
    
 };
 
 
-    // Accumulation de x (P1=0x01)
+    // Accumulation of x (P1=0x01)
     
 final static byte INS_INIT_N_BLOCK0 = (byte) 0x11;
 final static byte INS_INIT_N_BLOCK1 = (byte) 0x12;
 
-// Initialisation de coeff2 (P1=0x02)
+// Initialization of coeff2 (P1=0x02)
 final static byte INS_INIT_COEFF2_BLOCK0 = (byte) 0x13;
 final static byte INS_INIT_COEFF2_BLOCK1 = (byte) 0x14;
 
@@ -287,27 +287,27 @@ final static byte INS_INIT_DELTA_BLOCK1 = (byte) 0x18;
             
             APDUBIBO apduChannel = new APDUBIBO(new CardChannelToBIBOWrapper(card.getBasicChannel()));
 
-            System.out.println(" Connexion à la carte établie pour le CALCUL.");
+            System.out.println(" Connection to the card established for the CALCULATION.");
 
-            // Étape de Calcul
+            // Calculation step
            
-            // Exécution du calcul fragmenté
+            // Execution of the fragmented calculation
             fragmentedInitializeBigNat(apduChannel,(byte) 0x01,N_BYTES);
             fragmentedInitializeBigNat(apduChannel,(byte) 0x02,COEFF2_BYTES);
             fragmentedInitializeBigNat(apduChannel,(byte) 0x03,INV6_BYTES);
             fragmentedInitializeBigNat(apduChannel,(byte) 0x04,DELTA_BYTES);
 
             // ---------------------------------------------------------------
-            // Le reste de la logique de vérification et de déconnexion
+            // The rest of the verification and disconnection logic
             // ---------------------------------------------------------------
 
      
             
             card.disconnect(false);
-            System.out.println("\n Déconnexion de la carte.");
+            System.out.println("\n Card disconnected.");
             
         } catch (Exception e) {
-            System.err.println("\n Erreur critique lors du calcul : " + e.getMessage());
+            System.err.println("\n Critical error during the calculation: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -316,71 +316,71 @@ final static byte INS_INIT_DELTA_BLOCK1 = (byte) 0x18;
         
         byte currentIns;
         byte finalIns;
-        System.out.println("Fragmentation de x (" + x_bytes.length + " bytes) par blocs de " + MAX_FRAGMENT_SIZE + " bytes pour le calcul.");
+        System.out.println("Fragmenting x (" + x_bytes.length + " bytes) into blocks of " + MAX_FRAGMENT_SIZE + " bytes for the calculation.");
         PlaintextKeys keys = PlaintextKeys.fromKeys(KEY_ENC_BYTES, KEY_MAC_BYTES, KEY_DEK_BYTES);
         keys.setVersion(KEY_VERSION);
         
-        // La session est créée avec l'AID de l'ISD pour l'authentification
+        // The session is created with the ISD AID for authentication
         GPSession session = new GPSession(apduchannel, DEFAULT_ISD_AID);
         
-        // Mode de session à MAC SEULEMENT (pour l'étape 2)
+        // Session mode set to MAC ONLY (for step 2)
         EnumSet<APDUMode> sessionSecurityLevel = EnumSet.of(APDUMode.MAC); 
         
-        // Déclaration des variables de réponse
+        // Declaration of the response variables
         byte[] rawResponse;
         apdu4j.core.ResponseAPDU response;
         
-        // --- ÉTAPE 1: Sélection Manuelle de l'ISD (Mode PLAIN) ---
-        System.out.println("Sélection manuelle de l'ISD " + DEFAULT_ISD_AID + "...");
+        // --- STEP 1: Manual ISD Selection (PLAIN mode) ---
+        System.out.println("Manually selecting the ISD " + DEFAULT_ISD_AID + "...");
         
         CommandAPDU isdSelectApdu = new CommandAPDU(0x00, 0xA4, 0x04, 0x00, DEFAULT_ISD_AID.getBytes());
         try {
             rawResponse = apduchannel.transceive(isdSelectApdu.getBytes());
             ResponseAPDU isdSelectResponse = new ResponseAPDU(rawResponse);
             if (isdSelectResponse.getSW() != 0x9000) {
-                System.err.println("   - Échec de la sélection de l'ISD (SW: " + Integer.toHexString(isdSelectResponse.getSW()) + ")");
+                System.err.println("   - ISD selection failed (SW: " + Integer.toHexString(isdSelectResponse.getSW()) + ")");
                 throw new CardException("ISD selection failed before secure channel open.");
             }
-            System.out.println("   - ISD sélectionné (SW: 9000)");
+            System.out.println("   - ISD selected (SW: 9000)");
         } catch (RuntimeException e) { 
-             System.err.println("   - Erreur de transmission de la sélection de l'ISD: " + e.getMessage());
+             System.err.println("   - Transmission error during ISD selection: " + e.getMessage());
              throw new CardException("ISD selection failed.", e);
         }
 
-        // --- ÉTAPE 2: Ouverture du Canal Sécurisé (sur l'ISD) ---
+        // --- STEP 2: Opening the Secure Channel (on the ISD) ---
         try {
-            System.out.println("Ouverture Session Sécurisée (MAC SEULEMENT pour établissement)...");
+            System.out.println("Opening Secure Session (MAC ONLY for establishment)...");
             session.openSecureChannel(keys,
             new GPSecureChannelVersion(GPSecureChannelVersion.SCP.SCP03, KEY_VERSION),
             null,
             sessionSecurityLevel); 
-            System.out.println("Session Sécurisée OK (MAC SEULEMENT).");
+            System.out.println("Secure Session OK (MAC ONLY).");
         } catch (Exception e) { 
-             System.err.println("Échec de l'ouverture du canal sécurisé. Erreur: " + e.getMessage());
+             System.err.println("Failed to open the secure channel. Error: " + e.getMessage());
              e.printStackTrace();
-             throw new CardException("Échec de l'ouverture du canal sécurisé.", e);
+             throw new CardException("Failed to open the secure channel.", e);
         }
             
-        // --- ÉTAPE 3: Sélection de l'Applet (Mode PLAIN) ---
-        System.out.println("Sélection de l'Applet " + APPLET_AID + "...");
+        // --- STEP 3: Applet Selection (PLAIN mode) ---
+        System.out.println("Selecting the Applet " + APPLET_AID + "...");
         CommandAPDU selectApdu = new CommandAPDU(0x00, 0xA4, 0x04, 0x00, APPLET_AID.getBytes());
         
         try {
-            // Utiliser le canal APDU brut (PLAIN) pour la sélection de l'Applet
+            // Use the raw APDU channel (PLAIN) for Applet selection
             rawResponse = apduchannel.transceive(selectApdu.getBytes()); 
             ResponseAPDU selectResponse = new ResponseAPDU(rawResponse);
             
             if (selectResponse.getSW() != 0x9000) {
-                 System.err.println("   - Échec de la sélection de l'Applet (SW: " + Integer.toHexString(selectResponse.getSW()) + ")");
+                 System.err.println("   - Applet selection failed (SW: " + Integer.toHexString(selectResponse.getSW()) + ")");
                  throw new CardException("Applet selection failed in secure channel.");
             }
-            System.out.println("   - Applet sélectionnée (SW: 9000)");
+            System.out.println("   - Applet selected (SW: 9000)");
         } catch (RuntimeException e) { 
-             System.err.println("   - Erreur de transmission de la sélection de l'Applet: " + e.getMessage());
+             System.err.println("   - Transmission error during Applet selection: " + e.getMessage());
              throw new CardException("Applet selection failed (IO Error).", e);
         }
 
-// Accumulation de x (P1=0x01)
+// Accumulation of x (P1=0x01)
 
 
         int offset = 0;
@@ -413,46 +413,46 @@ final static byte INS_INIT_DELTA_BLOCK1 = (byte) 0x18;
              if (blockCount == 1) { 
                 insToSend = finalIns;
             }
-            // APDU : CLA=80, INS=03, P1=00, P2={BlockIndex}, Lc={FragmentSize}, DATA
+            // APDU: CLA=80, INS=03, P1=00, P2={BlockIndex}, Lc={FragmentSize}, DATA
            // CommandAPDU calcApdu = new CommandAPDU(CLA_CALC, INS_DO_CALC, 0x00, blockCount, fragment);
             //CommandAPDU calcApdu = new CommandAPDU((byte)0x84, INS_DO_CALC, 0x00, blockCount, fragment);
             //CommandAPDU accuApdu = new CommandAPDU((byte)0x84, INS_ACCUMULATE_DATA, 0x00, blockCount, fragment);
             CommandAPDU accuApdu = new CommandAPDU(CLA_CALC, insToSend, 0x00, 0x00, fragment);
-            // session.transmit() applique le MAC et transmet à l'Applet sélectionnée
+            // session.transmit() applies the MAC and transmits to the selected Applet
             try {
                 response = session.transmit(accuApdu); 
             } catch (IOException e) {
-                System.err.println("Erreur de transmission pour le bloc de calcul " + blockCount + ".");
-                throw new CardException("Calcul failed due to secure channel error.", e);
+                System.err.println("Transmission error for calculation block " + blockCount + ".");
+                throw new CardException("Calculation failed due to secure channel error.", e);
             }
             
             if (response.getSW() != 0x9000) {
-                System.err.println("   - Échec ou statut inattendu du bloc " + blockCount + " (SW: " + Integer.toHexString(response.getSW()) + ")");
-                throw new CardException("Calcul failed at fragmented block " + blockCount + ".");
+                System.err.println("   - Failure or unexpected status for block " + blockCount + " (SW: " + Integer.toHexString(response.getSW()) + ")");
+                throw new CardException("Calculation failed at fragmented block " + blockCount + ".");
             }
             
-            System.out.println("   - Bloc " + blockCount + " de x envoyé (SW: 9000)");
+            System.out.println("   - Block " + blockCount + " of x sent (SW: 9000)");
 
             offset += length;
             blockCount++;
         }
         
-         System.out.println("   - Tous les blocs de x envoyés. Le calcul est terminé sur la carte (SW: 9000).");
+         System.out.println("   - All blocks of x sent. The calculation is finished on the card (SW: 9000).");
         CommandAPDU finalCalcApdu = new CommandAPDU((byte)0x84, INS_DO_CALC, 0x00, 0x00);
-        System.out.println(" Commandes OK !");
+        System.out.println(" Commands OK!");
        
         try {
-            // La réponse finale contient le statut de l'exécution (9000), PAS le résultat complet.
+            // The final response contains the execution status (9000), NOT the full result.
             System.out.println(" session transmit?");
             response = session.transmit(finalCalcApdu);
             System.out.println(" session transmit OK");
 
            /* if (response.getSW() != 0x9000) {
-                System.err.println("   - Échec du déclenchement du calcul final (SW: " + Integer.toHexString(response.getSW()) + ")");
+                System.err.println("   - Failed to trigger the final calculation (SW: " + Integer.toHexString(response.getSW()) + ")");
                 throw new CardException("Failed to trigger final calculation.");
             }*/
         } catch (IOException e) {
-            // AJOUT DU BLOC CATCH POUR GÉRER L'IOException
+            // ADDED CATCH BLOCK TO HANDLE THE IOException
             throw new CardException("Failed to transmit final calculation command.", e);
         }
      }
