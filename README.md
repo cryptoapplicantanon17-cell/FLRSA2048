@@ -139,11 +139,7 @@ From the root of `FLRSAonSmartCard`, use the build task configured by that proje
 ./gradlew buildJavaCard --info --rerun-tasks
 ```
 
-On Windows:
 
-```bat
-gradlew.bat buildJavaCard --info --rerun-tasks
-```
 
 The Host repository README identifies the generated CAP file as:
 
