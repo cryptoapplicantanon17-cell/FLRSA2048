@@ -210,11 +210,6 @@ If the repository's Gradle wrapper is available, prefer it:
 ./gradlew :host:runInit
 ```
 
-On Windows:
-
-```bat
-gradlew.bat :host:runInit
-```
 
 This program establishes communication with the card and sends the initialization parameters required by the 2048-bit implementation. Keep the card connected and make sure no other application is holding the reader.
 
@@ -230,12 +225,6 @@ Or, using the wrapper:
 
 ```bash
 ./gradlew :host:runCalc
-```
-
-On Windows:
-
-```bat
-gradlew.bat :host:runCalc
 ```
 
 The task launches:
