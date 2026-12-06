@@ -197,13 +197,13 @@ opencrypto.jcmathlib.InitHost
 Run it from the `FLRSAhost` project root:
 
 ```bash
-gradle :host:runInit
+gradle runInit
 ```
 
 If the repository's Gradle wrapper is available, prefer it:
 
 ```bash
-./gradlew :host:runInit
+./gradlew runInit
 ```
 
 
@@ -214,13 +214,13 @@ This program establishes communication with the card and sends the initializatio
 Once initialization has completed, run the calculation task:
 
 ```bash
-gradle :host:runCalc
+gradle runCalc
 ```
 
 Or, using the wrapper:
 
 ```bash
-./gradlew :host:runCalc
+./gradlew runCalc
 ```
 
 The task launches:
