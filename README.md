@@ -288,3 +288,13 @@ Also verify the package AID separately from the applet instance AID where the bu
 - Communication: Java Smart Card I/O / APDU exchanges with the Java Card applet.
 
 This README describes the integration procedure for the source files currently published in `FLRSA2048` and the companion repository instructions. Check the companion repositories for changes to their Gradle tasks, SDK configuration, AIDs or output filenames before repeating the procedure with a later revision.
+
+---
+
+## 💛 Support Independent Research
+
+This project is developed as independent research, outside of any institutional lab or funded program. If it has been useful to you, sparked your curiosity, or you simply feel like supporting independent research, a small contribution via PayPal is welcome and genuinely appreciated:
+
+**PayPal:** [mbachkat@gmail.com](https://paypal.me/mbachkat@gmail.com)
+
+No pressure at all — this project stays free and open either way. But if you feel some enthusiasm about this work, that's exactly the kind of thing a coffee (or more) helps keep going. 🙏
