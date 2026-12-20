@@ -295,6 +295,5 @@ This README describes the integration procedure for the source files currently p
 
 This project is developed as independent research, outside of any institutional lab or funded program. If it has been useful to you, sparked your curiosity, or you simply feel like supporting independent research, a small contribution via PayPal is welcome and genuinely appreciated:
 
-**PayPal:** [mbachkat@gmail.com](https://paypal.me/mbachkat@gmail.com)
-
+**PayPal:** 
 No pressure at all — this project stays free and open either way. But if you feel some enthusiasm about this work, that's exactly the kind of thing a coffee (or more) helps keep going. 🙏
